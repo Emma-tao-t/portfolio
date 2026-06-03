@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writing Detail | Xinyu Tao Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="story-body">
+    <div class="texture" aria-hidden="true"></div>
+    <main class="story-page">
+      <a class="back-link" href="index.html#writing">← Back to Writing</a>
+      <article class="story-reader" id="story-reader">
+        <p class="eyebrow-light">Writing archive</p>
+        <h1 id="story-title">Loading</h1>
+        <p class="story-desc" id="story-desc"></p>
+        <div class="story-actions">
+          <a class="text-btn" id="story-pdf" href="#" target="_blank" rel="noopener noreferrer">打开原始 PDF</a>
+        </div>
+        <div class="story-content" id="story-content"></div>
+      </article>
+    </main>
+    <script src="stories-data.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const storyId = params.get("id") || "jinlan";
+      const story = (window.STORIES_DATA?.stories || []).find((item) => item.id === storyId);
+      const title = document.getElementById("story-title");
+      const desc = document.getElementById("story-desc");
+      const pdf = document.getElementById("story-pdf");
+      const content = document.getElementById("story-content");
+
+      if (!story) {
+        title.textContent = "没有找到这篇作品";
+        desc.textContent = "请返回 Writing 页面重新选择。";
+      } else {
+        document.title = `${story.title} | Writing Detail`;
+        title.textContent = story.title;
+        desc.textContent = story.description;
+        pdf.href = story.pdf;
+        content.innerHTML = story.pages
+          .map(
+            (page) => `<section class="story-page-block"><span>Page ${page.page}</span><p>${page.text
+              .replaceAll("&", "&amp;")
+              .replaceAll("<", "&lt;")
+              .replaceAll(">", "&gt;")
+              .replaceAll("\n", "<br>")}</p></section>`
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>
